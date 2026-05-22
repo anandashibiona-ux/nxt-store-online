@@ -1,0 +1,810 @@
+.container {
+  background-color: #05070a;
+  min-height: 100vh;
+  padding: 140px 8% 80px;
+  font-family: 'Urbanist', sans-serif;
+  color: white;
+}
+.titleArea {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+}
+.subtitle {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.brandNameText {
+  color: #ff3366;
+}
+.pageTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  letter-spacing: 2px;
+  margin: 0;
+}
+.cartContent {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.itemsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: #11141b;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1.5rem;
+  text-align: center;
+}
+/* ADDED: Deep aesthetic shadow on hover */
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.imageWrapper img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card:hover .imageWrapper img {
+  transform: scale(1.1);
+}
+.priceOverlay {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: #11141b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1rem;
+  opacity: 0;
+  transition: all 0.4s ease;
+  pointer-events: none;
+}
+.card:hover .priceOverlay {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.cardContent {
+  padding: 1.5rem 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.brandPill {
+  display: inline-block;
+  color: #ff3366;
+  border: 1px solid #ff3366;
+  background: rgba(255, 51, 102, 0.05);
+  font-size: 0.65rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 12px;
+}
+.refNumber {
+  font-size: 0.75rem;
+  color: #6b7280;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.collectionName {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+.material {
+  font-size: 0.85rem;
+  color: #a0a0b5;
+}
+.hoverActions {
+  margin-top: 1.5rem;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+  min-height: 36px;
+}
+.card:hover .hoverActions {
+  opacity: 1;
+  transform: translateY(0);
+}
+.qtyBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1d212b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  padding: 6px 10px;
+}
+.qtyBox button {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+.qtyBox button:hover:not(:disabled) {
+  color: #ff3366;
+}
+.qtyBox button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.qtyNum {
+  font-weight: bold;
+  font-size: 0.9rem;
+  width: 20px;
+  text-align: center;
+}
+.removeBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid #ff3366;
+  color: #ff3366;
+  padding: 8px 12px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.removeBtn:hover {
+  background: rgba(255, 51, 102, 0.1);
+  box-shadow: 0 0 10px rgba(255, 51, 102, 0.2);
+}
+.summaryCard {
+  background: #11141b;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  height: fit-content;
+  position: sticky;
+  top: 120px;
+}
+.summaryCard h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
+}
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  color: #a0a0b5;
+}
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+}
+.checkoutBtn {
+  width: 100%;
+  background: #ff3366;
+  color: white;
+  border: none;
+  padding: 1.2rem;
+  border-radius: 50px;
+  margin-top: 2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.checkoutBtn:hover {
+  background: #e62e5c;
+}
+.whatsappBtn {
+  width: 100%;
+  background: transparent;
+  color: #25d366;
+  border: 1px solid #25d366;
+  padding: 1.2rem;
+  border-radius: 50px;
+  margin-top: 1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.3s ease;
+}
+.whatsappBtn:hover {
+  background: rgba(37, 211, 102, 0.1);
+  box-shadow: 0 0 15px rgba(37, 211, 102, 0.2);
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Urbanist', sans-serif;
+}
+.modalContent {
+  background: #11141b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 450px;
+  padding: 2.5rem;
+  color: white;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+  animation: slideUp 0.3s ease-out forwards;
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 1rem;
+}
+
+.premiumModalTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: normal;
+  margin: 0;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.closeModalBtn {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: #a0a0b5;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+.closeModalBtn:hover {
+  background: rgba(255, 51, 102, 0.2);
+  color: #ff3366;
+}
+
+.paymentAmount {
+  font-size: 1.1rem;
+  color: #a0a0b5;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.paymentAmount span {
+  font-weight: bold;
+  font-size: 1.4rem;
+  color: #ff3366;
+  margin-left: 8px;
+}
+.paymentTabs {
+  display: flex;
+  gap: 10px;
+  background: #1a1e26;
+  padding: 6px;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+.tabBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  background: transparent;
+  border: none;
+  color: #a0a0b5;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.tabBtn.activeTab {
+  background: #11141b;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+.tabBtn:hover:not(.activeTab) {
+  color: white;
+}
+
+.paymentForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.rowInputs {
+  display: flex;
+  gap: 1rem;
+}
+.inputField {
+  width: 100%;
+  background: #1a1e26;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+.inputField:focus {
+  border-color: #ff3366;
+  background: #11141b;
+}
+
+.scannerWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+.mockQrCode {
+  width: 260px;
+  height: 260px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(255, 51, 102, 0.2);
+  background: #11141b;
+}
+.qrImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.timerText {
+  font-size: 0.85rem;
+  color: #ff3366 !important;
+  animation: pulse 2s infinite;
+  margin-top: 10px;
+}
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+.upiHelper {
+  color: #a0a0b5;
+  font-size: 0.9rem;
+  margin: 0 0 5px 0;
+}
+.payNowBtn {
+  width: 100%;
+  background: #ff3366;
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 50px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: 0.3s;
+}
+.payNowBtn:hover {
+  background: #e62e5c;
+  box-shadow: 0 10px 20px rgba(255, 51, 102, 0.3);
+}
+
+.loginHelperText {
+  color: #a0a0b5;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  line-height: 1.5;
+}
+.errorMessage {
+  background: rgba(255, 51, 102, 0.1);
+  border: 1px solid #ff3366;
+  color: #ff3366;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+.savedAddressView {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+.checkoutHelper {
+  color: #a0a0b5;
+  font-size: 0.9rem;
+  margin: 0;
+  text-align: center;
+}
+.addressSummaryCard {
+  width: 100%;
+  background: #0a0d14;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.addrIcon {
+  margin-top: 5px;
+}
+.addrDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.addrName {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: white;
+  margin: 0 0 5px 0;
+}
+.addrLine {
+  color: #a0a0b5;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.changeAddressBtn {
+  background: transparent;
+  border: none;
+  color: #ff3366;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+.changeAddressBtn:hover {
+  color: #e62e5c;
+}
+
+.emptyContainer {
+  padding: 200px 5%;
+  text-align: center;
+  background-color: #05070a;
+  min-height: 100vh;
+  color: white;
+}
+.emptyTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+.emptyText {
+  color: #a0a0b5;
+  margin-top: 1rem;
+}
+@media (max-width: 1024px) {
+  .cartContent {
+    grid-template-columns: 1fr;
+  }
+}
+/* SUCCESS & INVOICE STEP STYLES */
+.successStepView {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.successMessageText {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.invoiceSummaryBox {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.invoiceSummaryBox p {
+  margin: 5px 0;
+  color: #a0a0b5;
+  font-size: 0.95rem;
+}
+
+.invoiceSummaryBox strong {
+  color: white;
+}
+
+.whatsappInvoiceBox {
+  width: 100%;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.whatsappPrompt {
+  color: #a0a0b5;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.whatsappInvoiceBtn {
+  width: 100%;
+  background: #25d366;
+  color: #05070a;
+  border: none;
+  padding: 1rem;
+  border-radius: 50px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.3s ease;
+}
+
+.whatsappInvoiceBtn:hover {
+  background: #20b858;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+}
+
+.textBtn {
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.textBtn:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* ADDED STYLES FOR UPI AND WHATSAPP SIMULATIONS */
+
+.spinIcon {
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.upiSuccessBox {
+  background: rgba(37, 211, 102, 0.05);
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  margin-top: 1rem;
+  animation: slideDown 0.3s ease;
+}
+
+.upiSuccessBox p {
+  color: white;
+  font-size: 0.95rem;
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.invoiceSentSuccess {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: rgba(37, 211, 102, 0.05);
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  width: 100%;
+  animation: slideDown 0.4s ease;
+}
+
+.invoiceSentSuccess p {
+  color: white;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SUCCESS STEP VIEW STYLES */
+.successStepView {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.successMessageText {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+}
+.invoiceSummaryBox {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+.invoiceSummaryBox p {
+  margin: 5px 0;
+  color: #a0a0b5;
+  font-size: 0.95rem;
+}
+.invoiceSummaryBox strong {
+  color: white;
+}
+.whatsappInvoiceBox {
+  width: 100%;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.whatsappPrompt {
+  color: #a0a0b5;
+  font-size: 0.9rem;
+  margin: 0;
+}
+.whatsappInvoiceBtn {
+  width: 100%;
+  background: #25d366;
+  color: #05070a;
+  border: none;
+  padding: 1rem;
+  border-radius: 50px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.3s ease;
+}
+.whatsappInvoiceBtn:hover {
+  background: #20b858;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+}
+.textBtn {
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+  margin-top: 1rem;
+}
+.textBtn:hover {
+  color: white;
+  text-decoration: underline;
+}

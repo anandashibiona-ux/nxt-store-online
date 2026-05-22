@@ -1,0 +1,192 @@
+/* 1. The Main Nav Container - Completely transparent by default */
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: transparent;
+  color: white;
+  z-index: 1000;
+  /* Smooth transitions for the glass effect and scrolling */
+  transition: background 0.4s ease, backdrop-filter 0.4s ease,
+    border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease-in-out;
+  border-bottom: 1px solid transparent;
+}
+
+/* 2. Intense Glass Effect on Hover */
+.nav:hover {
+  background: rgba(15, 20, 30, 0.35);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.navHidden {
+  transform: translateY(-100%);
+}
+
+/* 3. The Top Row Layout */
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* REDUCED PADDING: from 15px to 8px for a slimmer height */
+  padding: 8px 5%;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s ease;
+}
+
+/* Subtle inner divider line that only appears on hover */
+.nav:hover .topRow {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.topLeft,
+.topRight {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex: 1;
+}
+
+.topRight {
+  justify-content: flex-end;
+}
+
+.navLinkSmall {
+  color: #a0a0b5;
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+.navLinkSmall:hover {
+  color: white;
+}
+
+/* 4. Logo Styles */
+.logo {
+  flex: 1;
+  text-align: center;
+}
+
+.logo a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-decoration: none;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+.logo a:hover {
+  transform: scale(1.02);
+}
+
+.customLogoImage {
+  /* REDUCED LOGO HEIGHT: from 38px to 30px to fit the slimmer navbar */
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logoText {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+
+/* 5. Icon & Badge Styles (ADDED OUTLINE HOVER EFFECT HERE) */
+.iconLink {
+  position: relative;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px; /* Added padding to give the outline some space */
+  border-radius: 50%;
+  outline: 1px solid transparent; /* Invisible outline by default */
+  outline-offset: 4px; /* Pushes the outline slightly away from the icon */
+  transition: all 0.3s ease;
+}
+
+.iconLink:hover {
+  color: #ff3366;
+  outline: 1px solid #ff3366; /* Shows the red outline on hover */
+  background: rgba(255, 51, 102, 0.1); /* Adds a subtle glow inside */
+}
+
+.badge {
+  position: absolute;
+  top: -2px; /* Adjusted slightly because of the new icon padding */
+  right: -4px; /* Adjusted slightly because of the new icon padding */
+  background: #ff3366;
+  color: white;
+  font-size: 0.65rem;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+/* 6. Bottom Row Links (ADDED MIDDLE UNDERLINE HOVER EFFECT HERE) */
+.bottomRow {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  /* REDUCED PADDING: from 15px to 8px */
+  padding: 8px 0;
+}
+
+.navLink {
+  position: relative;
+  color: white;
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px; /* Creates space for the underline */
+}
+
+/* The Invisible Red Line in the Middle */
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #ff3366;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+/* Hover: Text turns red, line expands from the center out */
+.navLink:hover {
+  color: #ff3366;
+}
+
+.navLink:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.favoriteLink {
+  color: #a0a0b5;
+}
+
+.heartActive {
+  fill: #ff3366;
+  color: #ff3366;
+}

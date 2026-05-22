@@ -1,0 +1,103 @@
+.faqContainer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+  background-color: #0d1117;
+  color: #ffffff;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.header h2 {
+  font-family: 'Times New Roman', serif;
+  font-size: 2.5rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.highlight {
+  color: #007aff; /* Luxury Blue matching the collection border */
+}
+
+.header p {
+  font-family: Arial, sans-serif;
+  color: #888888;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   ACCORDION STYLING
+   ========================================= */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faqItem {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.faqItem.open {
+  border-bottom: 1px solid rgba(0, 122, 255, 0.5); /* Blue highlight when open */
+}
+
+/* THE QUESTION BUTTON */
+.faqQuestion {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: 'Times New Roman', serif;
+  font-size: 1.2rem;
+  text-align: left;
+  padding: 1.5rem 0;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.faqQuestion:hover {
+  color: #007aff;
+}
+
+.icon {
+  color: #888888;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.icon.rotated {
+  transform: rotate(180deg);
+  color: #007aff;
+}
+
+/* THE ANSWER DROPDOWN - Optimized for 0 jitter */
+.faqAnswerWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faqItem.open .faqAnswerWrapper {
+  grid-template-rows: 1fr;
+}
+
+.faqAnswer {
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #a0a0b5;
+  padding-right: 2rem;
+  padding-bottom: 1.5rem; /* Padding is kept here so the wrapper hides it smoothly */
+}
